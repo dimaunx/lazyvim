@@ -5,13 +5,13 @@ return {
     branch = "main", -- V2 support; stable releases target OpenCode V1.
     version = false,
     config = function()
-      local launcher = vim.fn.expand("~/dotfiles/scripts/bin/opencode")
-      local registration = vim.fn.expand("~/.local/share/opencode-v2/state/opencode/service.json")
+      local launcher = "opencode"
+      local registration = vim.fn.expand("~/.local/state/opencode/service.json")
 
       ---@type opencode.Opts
       vim.g.opencode_opts = {
         server = {
-          -- The V2 launcher uses a private state directory, including service auth.
+          -- Read the shared service's current address and authentication.
           url = function(callback)
             vim.system({ launcher, "service", "start" }, { text = true }, vim.schedule_wrap(function(result)
               if result.code ~= 0 then

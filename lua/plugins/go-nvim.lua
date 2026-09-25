@@ -15,6 +15,10 @@ return {
       -- other options
     },
     config = function(lp, opts)
+      -- go.nvim's goenv lookup ignores tools installed in GOBIN or by Mason.
+      require("go.utils").goenv_mode = function()
+        return false
+      end
       require("go").setup(opts)
       local format_sync_grp = vim.api.nvim_create_augroup("GoFormat", {})
       vim.api.nvim_create_autocmd("BufWritePre", {
