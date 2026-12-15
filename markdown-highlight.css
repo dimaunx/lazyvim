@@ -1,0 +1,31 @@
+/* Dark preview syntax colors; page layout and backgrounds remain theme-owned. */
+.hljs { color: #c9d1d9; background: transparent; }
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-type,
+.hljs-name { color: #ff7b72; }
+.hljs-string,
+.hljs-regexp,
+.hljs-meta .hljs-string { color: #a5d6ff; }
+.hljs-attr,
+.hljs-attribute,
+.hljs-number,
+.hljs-literal,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-built_in,
+.hljs-link { color: #79c0ff; }
+.hljs-title,
+.hljs-section { color: #d2a8ff; }
+.hljs-variable,
+.hljs-template-variable,
+.hljs-params { color: #ffa657; }
+.hljs-comment,
+.hljs-quote { color: #8b949e; }
+.hljs-meta { color: #79c0ff; }
+.hljs-addition { color: #aff5b4; background: #033a16; }
+.hljs-deletion { color: #ffdcd7; background: #67060c; }
+.hljs-emphasis { font-style: italic; }
+.hljs-strong { font-weight: bold; }
+/* HTTP request lines should stay readable regardless of token classification. */
+.markdown-body pre code.language-http { color: #79c0ff; }
