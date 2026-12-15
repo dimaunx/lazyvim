@@ -12,13 +12,18 @@ return {
       vim.g.sonokai_show_eob = 1
     end,
     config = function()
-      -- Make terminal and floating windows transparent
       vim.api.nvim_create_autocmd("ColorScheme", {
         pattern = "sonokai",
         callback = function()
+          -- Make terminal and floating windows transparent
           vim.api.nvim_set_hl(0, "NormalFloat", { bg = "NONE" })
           vim.api.nvim_set_hl(0, "FloatBorder", { bg = "NONE" })
           vim.api.nvim_set_hl(0, "Terminal", { bg = "NONE" })
+
+          -- Keep inline diffs readable against Sonokai's light cursor color.
+          vim.api.nvim_set_hl(0, "GitSignsAddInline", { bg = "#465f3c" })
+          vim.api.nvim_set_hl(0, "GitSignsChangeInline", { link = "GitSignsAddInline" })
+          vim.api.nvim_set_hl(0, "GitSignsDeleteInline", { bg = "#713f48" })
         end,
       })
     end,

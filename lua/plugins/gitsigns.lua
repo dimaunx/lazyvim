@@ -2,6 +2,9 @@ return {
   {
     "lewis6991/gitsigns.nvim",
     event = "LazyFile",
+    keys = {
+      { "<leader>gu", "<cmd>Gitsigns diff --unified<cr>", desc = "Git Unified Diff" },
+    },
     opts = {
       signs = {
         add = { text = "▎" },
@@ -17,6 +20,17 @@ return {
         local function map(mode, l, r, desc)
           vim.keymap.set(mode, l, r, { buffer = buffer, desc = desc })
         end
+
+        -- The same buffer can be open in both a review and a regular window.
+        local function review_key(key, motion)
+          vim.keymap.set("n", key, function()
+            local unified = package.loaded["gitsigns.unified"]
+            return unified and unified.get_view() and motion or key
+          end, { buffer = buffer, expr = true, remap = true })
+        end
+
+        review_key("<S-Up>", "[c")
+        review_key("<S-Down>", "]c")
 
       -- stylua: ignore start
       map("n", "]h", gs.next_hunk, "Next Hunk")
