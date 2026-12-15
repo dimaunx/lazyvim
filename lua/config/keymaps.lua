@@ -11,6 +11,19 @@ keymap.set("n", "<leader>w|", "<C-W>v", { desc = "Split window right", remap = t
 keymap.set("n", "<leader>-", "<C-W>s", { desc = "Split window below", remap = true })
 keymap.set("n", "<leader>|", "<C-W>v", { desc = "Split window right", remap = true })
 
+-- Herdr Desktop's nvim-nav mod forwards Ctrl+h/j/k/l as Ctrl+Shift+arrows.
+if vim.env.HC_TERMINAL_ID and vim.fn.executable("herdr-app") == 1 then
+  for direction, motion in pairs({ left = "h", down = "j", up = "k", right = "l" }) do
+    keymap.set({ "n", "i", "x", "t" }, "<C-S-" .. direction .. ">", function()
+      local win = vim.api.nvim_get_current_win()
+      vim.cmd.wincmd(motion)
+      if vim.api.nvim_get_current_win() == win then
+        vim.system({ "herdr-app", "do", "pane.go", "--direction", direction })
+      end
+    end, { desc = "Navigate " .. direction .. " across Neovim and Herdr" })
+  end
+end
+
 -- Move line/block
 keymap.set("n", "<A-j>", ":MoveLine(1)<CR>", { noremap = true, silent = true })
 keymap.set("n", "<A-k>", ":MoveLine(-1)<CR>", { noremap = true, silent = true })
